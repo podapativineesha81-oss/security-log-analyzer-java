@@ -1,0 +1,198 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class SecurityLog {
+    int logId;
+    String event;
+    String type;
+    String source;
+    String severity;
+    String status;
+
+    SecurityLog(int logId, String event, String type,
+                String source, String severity, String status) {
+        this.logId = logId;
+        this.event = event;
+        this.type = type;
+        this.source = source;
+        this.severity = severity;
+        this.status = status;
+    }
+
+    void display() {
+        System.out.println("------------------------------");
+        System.out.println("Log ID   : " + logId);
+        System.out.println("Event    : " + event);
+        System.out.println("Type     : " + type);
+        System.out.println("Source   : " + source);
+        System.out.println("Severity : " + severity);
+        System.out.println("Status   : " + status);
+    }
+}
+
+public class SecurityLogAnalyzer {
+
+    static Scanner sc = new Scanner(System.in);
+    static ArrayList<SecurityLog> logs = new ArrayList<>();
+
+    static void addLog() {
+        System.out.print("Enter Log ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Enter Event: ");
+        String event = sc.nextLine();
+
+        System.out.print("Enter Log Type: ");
+        String type = sc.nextLine();
+
+        System.out.print("Enter Source: ");
+        String source = sc.nextLine();
+
+        System.out.print("Enter Severity (Low/Medium/High): ");
+        String severity = sc.nextLine();
+
+        System.out.print("Enter Status (New/Reviewed/Resolved): ");
+        String status = sc.nextLine();
+
+        logs.add(new SecurityLog(
+                id, event, type, source, severity, status
+        ));
+
+        System.out.println("Security Log Added Successfully.");
+    }
+
+    static void viewLogs() {
+        if (logs.isEmpty()) {
+            System.out.println("No Security Logs Available.");
+            return;
+        }
+
+        for (SecurityLog log : logs) {
+            log.display();
+        }
+    }
+
+    static void analyzeSeverity() {
+        if (logs.isEmpty()) {
+            System.out.println("No Logs Available for Analysis.");
+            return;
+        }
+
+        int low = 0;
+        int medium = 0;
+        int high = 0;
+
+        for (SecurityLog log : logs) {
+            if (log.severity.equalsIgnoreCase("Low")) {
+                low++;
+            } else if (log.severity.equalsIgnoreCase("Medium")) {
+                medium++;
+            } else if (log.severity.equalsIgnoreCase("High")) {
+                high++;
+            }
+        }
+
+        System.out.println("\n====== Severity Analysis ======");
+        System.out.println("Low Severity    : " + low);
+        System.out.println("Medium Severity : " + medium);
+        System.out.println("High Severity   : " + high);
+        System.out.println("Total Logs      : " + logs.size());
+    }
+
+    static void analyzeStatus() {
+        if (logs.isEmpty()) {
+            System.out.println("No Logs Available for Analysis.");
+            return;
+        }
+
+        int newLogs = 0;
+        int reviewed = 0;
+        int resolved = 0;
+
+        for (SecurityLog log : logs) {
+            if (log.status.equalsIgnoreCase("New")) {
+                newLogs++;
+            } else if (log.status.equalsIgnoreCase("Reviewed")) {
+                reviewed++;
+            } else if (log.status.equalsIgnoreCase("Resolved")) {
+                resolved++;
+            }
+        }
+
+        System.out.println("\n====== Status Analysis ======");
+        System.out.println("New Logs      : " + newLogs);
+        System.out.println("Reviewed Logs : " + reviewed);
+        System.out.println("Resolved Logs : " + resolved);
+    }
+
+    static void searchByType() {
+        sc.nextLine();
+
+        System.out.print("Enter Log Type: ");
+        String type = sc.nextLine();
+
+        boolean found = false;
+
+        for (SecurityLog log : logs) {
+            if (log.type.equalsIgnoreCase(type)) {
+                log.display();
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No Logs Found for Type: " + type);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        int choice;
+
+        do {
+            System.out.println("\n====== Security Log Analyzer ======");
+            System.out.println("1. Add Log");
+            System.out.println("2. View Logs");
+            System.out.println("3. Analyze Severity");
+            System.out.println("4. Analyze Status");
+            System.out.println("5. Search by Log Type");
+            System.out.println("6. Exit");
+
+            System.out.print("Enter Choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    addLog();
+                    break;
+
+                case 2:
+                    viewLogs();
+                    break;
+
+                case 3:
+                    analyzeSeverity();
+                    break;
+
+                case 4:
+                    analyzeStatus();
+                    break;
+
+                case 5:
+                    searchByType();
+                    break;
+
+                case 6:
+                    System.out.println("Thank You!");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice.");
+            }
+
+        } while (choice != 6);
+
+        sc.close();
+    }
+}
